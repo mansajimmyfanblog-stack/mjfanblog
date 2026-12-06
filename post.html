@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mansa Jimmy Fan Blog</title>
+<meta name="description" content="">
+<meta property="og:title" content="Mansa Jimmy Fan Blog">
+<meta property="og:description" content="">
+<meta property="og:image" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Main Content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Mansa Jimmy Fan Blog</a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">HOME</a>
+      <a href="blog.html" aria-current="page">BLOG</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article id="post" aria-busy="true">
+    <header class="post-head">
+      <div class="post-cats" id="cats"></div>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+    </header>
+    <div class="post-cover" id="cover" hidden></div>
+    <div class="paper">
+      <div class="post-body" id="body"></div>
+    </div>
+    <div class="post-head" style="padding-top:0">
+      <button class="like" id="like" type="button" aria-pressed="false" aria-label="Like" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        <span id="like-count"></span>
+      </button>
+    </div>
+  </article>
+  <p class="status" id="post-status" role="status"></p>
+</main>
+
+<footer class="site-footer"><div class="wrap">© 2026 MANSA JIMMY FAN BLOG. ALL RIGHTS RESERVED.</div></footer>
+<script type="module" src="js/post.js"></script>
+</body>
+</html>
