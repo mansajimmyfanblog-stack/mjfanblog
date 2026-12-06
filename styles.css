@@ -149,3 +149,9 @@ a.cat-tag:hover{color:var(--plum);filter:brightness(1.05)}
 .paper.poem .post-body p{margin:0 0 1.4em}
 .paper.poem .post-body ul,.paper.poem .post-body ol{text-align:left;display:inline-block}
 .post-sub{max-width:760px;margin:0 auto;padding-bottom:64px}
+
+/* shelves by category */
+.shelf-group{margin:0 0 72px}
+.shelf-head{display:flex;align-items:center;gap:14px;margin:0 0 28px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.1}
+.shelf-head::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--cat);flex:none}
+.shelf-head::after{content:"";flex:1;height:1px;background:var(--line)}
