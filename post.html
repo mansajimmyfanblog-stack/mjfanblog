@@ -28,12 +28,13 @@
 <main id="main" class="wrap">
   <article id="post" aria-busy="true">
     <header class="post-head">
+      <a class="back" href="blog.html" aria-label="BLOG"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
       <div class="post-cats" id="cats"></div>
       <h1 id="title"></h1>
       <div class="meta" id="meta"></div>
     </header>
     <div class="post-cover" id="cover" hidden></div>
-    <div class="paper">
+    <div class="paper" id="paper">
       <div class="post-body" id="body"></div>
     </div>
     <div class="post-head" style="padding-top:0">
@@ -44,6 +45,13 @@
     </div>
   </article>
   <p class="status" id="post-status" role="status"></p>
+
+  <section class="section post-sub">
+    <div class="subscribe">
+      <h2>In case you want to get a mail when I write about MJ</h2>
+      <form id="subscribe-form" novalidate></form>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer"><div class="wrap">© 2026 MANSA JIMMY FAN BLOG. ALL RIGHTS RESERVED.</div></footer>

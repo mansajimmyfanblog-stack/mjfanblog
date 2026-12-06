@@ -1,9 +1,10 @@
 import { createBlogFeedStore } from "./blog-feed-store.js";
-import { esc, trackItem } from "./ui.js";
+import { esc, catClass, catMap, featuredItem, shelfItem } from "./ui.js";
 import { mountSubscribe } from "./subscribe.js";
 
 var params = new URLSearchParams(location.search);
 var chips = document.getElementById("chips");
+var featured = document.getElementById("featured");
 var list = document.getElementById("feed");
 var status = document.getElementById("feed-status");
 var more = document.getElementById("more");
@@ -13,7 +14,6 @@ var appliedWanted = false;
 var feed = createBlogFeedStore();
 
 function render(s) {
-  // category chips: "All Posts" then the owner's categories that have posts
   var cats = (s.categories || []).filter(function (c) { return c.postCount > 0; });
   if (!appliedWanted && wantedCategory && cats.length) {
     appliedWanted = true;
@@ -22,13 +22,19 @@ function render(s) {
   }
   chips.innerHTML = '<button class="chip" type="button" data-cat="" aria-pressed="' + String(!s.activeCategoryId) + '">All Posts</button>' +
     cats.map(function (c) {
-      return '<button class="chip" type="button" data-cat="' + esc(c.id) + '" aria-pressed="' + String(s.activeCategoryId === c.id) + '">' + esc(c.label) + "</button>";
+      return '<button class="chip ' + catClass(c.label) + '" type="button" data-cat="' + esc(c.id) + '" aria-pressed="' + String(s.activeCategoryId === c.id) + '">' + esc(c.label) + "</button>";
     }).join("");
 
   if (s.posts === null) { list.setAttribute("aria-busy", "true"); return; }
   list.removeAttribute("aria-busy");
-  list.innerHTML = s.posts.map(trackItem).join("");
-  list.hidden = !s.posts.length;
+  var map = catMap(s.categories);
+  var posts = s.posts.slice();
+  // newest post leads the page when nothing is filtered
+  var lead = !s.activeCategoryId && !s.activeTagId && posts.length ? posts.shift() : null;
+  featured.innerHTML = lead ? featuredItem(lead, map) : "";
+  featured.hidden = !lead;
+  list.innerHTML = posts.map(function (p) { return shelfItem(p, map); }).join("");
+  list.hidden = !posts.length;
   status.textContent = s.error ? s.error : "";
   more.hidden = !s.hasMore;
   more.disabled = s.loadingMore;

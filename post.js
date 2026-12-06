@@ -1,10 +1,12 @@
 import { createPostStore } from "./post-store.js";
-import { esc, metaLine } from "./ui.js";
+import { esc, metaLine, catClass } from "./ui.js";
+import { mountSubscribe } from "./subscribe.js";
 
 var slug = new URLSearchParams(location.search).get("slug") || "";
 var store = createPostStore({ slug: slug });
 var article = document.getElementById("post");
 var status = document.getElementById("post-status");
+var paper = document.getElementById("paper");
 var like = document.getElementById("like");
 var likeCount = document.getElementById("like-count");
 var shownId = null;
@@ -34,9 +36,13 @@ function render(s) {
     if (p.bodyHtml) body.innerHTML = p.bodyHtml;
     else body.replaceChildren.apply(body, (p.paragraphs || []).map(function (t) { var el = document.createElement("p"); el.textContent = t; return el; }));
   }
-  document.getElementById("cats").innerHTML = (s.categories || []).map(function (c) {
-    return '<a href="blog.html?category=' + encodeURIComponent(c.slug) + '">' + esc(c.label) + "</a>";
+  var cats = s.categories || [];
+  document.getElementById("cats").innerHTML = cats.map(function (c) {
+    return '<a class="cat-tag ' + catClass(c.label) + '" href="blog.html?category=' + encodeURIComponent(c.slug) + '">' + esc(c.label) + "</a>";
   }).join("");
+  // poems get a centred, airy page
+  var isPoem = cats.some(function (c) { return String(c.label).trim().toLowerCase() === "mj poetry"; });
+  paper.classList.toggle("poem", isPoem);
   like.hidden = false;
   like.setAttribute("aria-pressed", String(s.isLiked));
   like.disabled = s.liking;
@@ -47,3 +53,5 @@ like.addEventListener("click", function () { store.toggleLike().catch(function (
 store.subscribe(render);
 render(store.getState());
 store.start();
+
+mountSubscribe(document.getElementById("subscribe-form"));
