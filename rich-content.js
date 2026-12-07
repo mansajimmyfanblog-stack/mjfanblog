@@ -44,7 +44,7 @@ function linkAttrs(link) {
 }
 /** One TEXT node → inline HTML: escaped text wrapped by its decorations (unknown decorations keep the text). */
 function textNodeToHtml(node) {
-    let html = escapeHtml(String(node.textData?.text ?? ""));
+        let html = escapeHtml(String(node.textData?.text ?? "")).replace(/\n/g, "<br>");
     for (const d of (node.textData?.decorations ?? [])) {
         switch (d?.type) {
             case "BOLD":
