@@ -1,26 +1,25 @@
-// Homepage tape reel: newest song on the left, cards zig-zag above and below the line.
-import { SONGS, KINDS, esc, listenLinks, roleChips, reviewLink } from "./discography-data.js";
+// Homepage discography line: newest song on the left, no cards.
+import { SONGS, KINDS, esc, reviewLink } from "./discography-data.js";
 
 var track = document.getElementById("reel-track");
 if (track) {
   var last = "";
-  track.innerHTML = SONGS.map(function (s, i) {
+  track.innerHTML = SONGS.map(function (s) {
     var k = KINDS[s.kind];
-    var yearPill = s.year !== last ? '<span class="reel-year">' + esc(s.year) + "</span>" : "";
+    var year = s.year !== last ? '<span class="reel-year">' + esc(s.year) + "</span>" : "";
     last = s.year;
-    var card =
-      '<article class="reel-card ' + k.cls + '">' +
-        '<span class="kind">' + esc(k.label) + "</span>" +
+    var listen = s.links.filter(function (l) { return l[1]; }).map(function (l) {
+      return '<a class="reel-listen" href="' + esc(l[1]) + '" target="_blank" rel="noopener" aria-label="' + esc(l[0] + ": " + s.title) + '">▶ ' + esc(l[0]) + "</a>";
+    }).join("");
+    return '<li class="reel-item ' + k.cls + '">' +
+      '<div class="reel-yearrow">' + year + "</div>" +
+      '<span class="reel-dot" aria-hidden="true"></span>' +
+      '<div class="reel-info">' +
+        '<p class="reel-meta">' + esc(s.date) + " · " + esc(k.label) + "</p>" +
         "<h3>" + esc(s.title) + "</h3>" +
         (s.sub ? '<p class="sub">' + esc(s.sub) + "</p>" : "") +
-        '<div class="roles">' + roleChips(s) + "</div>" +
-        '<div class="acts">' + listenLinks(s) + reviewLink(s, "Review →") + "</div>" +
-      "</article>";
-    var up = i % 2 === 1;
-    return '<li class="reel-item ' + k.cls + '">' +
-      '<div class="reel-top">' + (up ? card : "") + "</div>" +
-      '<div class="reel-mid">' + yearPill + '<span class="reel-dot"></span><span class="reel-date">' + esc(s.date) + "</span></div>" +
-      '<div class="reel-bottom">' + (up ? "" : card) + "</div>" +
+        '<div class="reel-links">' + listen + reviewLink(s, "Review →") + "</div>" +
+      "</div>" +
     "</li>";
   }).join("");
 }
