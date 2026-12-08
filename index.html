@@ -21,11 +21,13 @@
     <nav class="nav" aria-label="Site">
       <a href="index.html" aria-current="page">HOME</a>
       <a href="blog.html">BLOG</a>
+      <a href="discography.html">DISCOGRAPHY</a>
     </nav>
   </div>
 </header>
 
-<main id="main" class="wrap">
+<main id="main">
+<div class="wrap">
   <section class="hero">
     <div>
       <h1>(MJ) Mansa Jimmy: The <span class="hl">art</span>ist behind the <span class="hl">art</span></h1>
@@ -39,6 +41,25 @@
     </div>
   </section>
 
+</div>
+
+<section class="reel-strip" aria-labelledby="reel-h">
+  <div class="wrap reel-head">
+    <h2 id="reel-h">Discography (MJ's original works)</h2>
+    <div class="reel-legend">
+      <span class="k-o">MJ Original</span><span class="k-c">Collaboration</span><span class="k-f">Film</span>
+    </div>
+  </div>
+  <div class="reel-scroll" tabindex="0" aria-label="Songs, newest first. Scroll sideways for older songs.">
+    <ol class="reel-track" id="reel-track"></ol>
+  </div>
+  <div class="wrap reel-foot">
+    <p>Newest on the left. Scroll sideways for older songs →</p>
+    <a class="btn" href="discography.html">SEE FULL DISCOGRAPHY</a>
+  </div>
+</section>
+
+<div class="wrap">
   <section class="section" aria-labelledby="blog-h">
     <div class="section-head"><h2 id="blog-h">The blog aka Kuch baat karnee thee...</h2></div>
     <ol class="tracks covers" id="latest" aria-busy="true"></ol>
@@ -47,17 +68,7 @@
   </section>
 
   <section class="section duo">
-    <div class="originals">
-      <h2>MJ's Originals</h2>
-      <span class="tag">Coming soon</span>
-      <dl>
-        <dt>Song:</dt><dd></dd>
-        <dt>Date of Release:</dt><dd></dd>
-        <dt>Link:</dt><dd></dd>
-      </dl>
-      <p>In case you want to read my review</p>
-    </div>
-    <div class="subscribe">
+    <div class="subscribe" style="grid-column:1/-1">
       <h2>In case you want to get a mail when I write about MJ</h2>
       <form id="subscribe-form" novalidate></form>
     </div>
@@ -67,9 +78,11 @@
     <h2>MJ is an emotion</h2>
     <p>I am trying to keep this as an archive of everything I write about MJ. What MJ brings to my life is indescribable: I plan to try giving it some words</p>
   </section>
+</div>
 </main>
 
 <footer class="site-footer"><div class="wrap">© 2026 MANSA JIMMY FAN BLOG. ALL RIGHTS RESERVED.</div></footer>
 <script type="module" src="home.js"></script>
+<script type="module" src="reel.js"></script>
 </body>
 </html>

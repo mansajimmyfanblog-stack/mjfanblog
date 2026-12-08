@@ -155,3 +155,67 @@ a.cat-tag:hover{color:var(--plum);filter:brightness(1.05)}
 .shelf-head{display:flex;align-items:center;gap:14px;margin:0 0 28px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.1}
 .shelf-head::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--cat);flex:none}
 .shelf-head::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* discography: shared */
+:root{--rose:#FFB8D2}
+.k-o{--k:var(--rose)}.k-c{--k:var(--lilac)}.k-f{--k:var(--mint)}
+.cat-rose{--cat:var(--rose)}
+.kind{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--plum);background:var(--k);padding:3px 9px;border-radius:999px}
+.sub{margin:0;font-style:italic;color:var(--soft);font-size:13px}
+.roles{display:flex;flex-wrap:wrap;gap:5px}
+.role{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--k);color:var(--plum)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.listen{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--peach);color:var(--plum);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.listen:hover{background:#FFE3D1;color:var(--plum)}
+.review{font-size:14px;font-weight:500;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+
+/* homepage tape reel */
+.reel-strip{padding:0 0 72px}
+.reel-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px}
+.reel-head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.4vw,46px);line-height:1.1}
+.reel-legend{display:flex;flex-wrap:wrap;gap:20px;font-size:14px;color:var(--soft)}
+.reel-legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--k);margin-right:8px;vertical-align:-1px}
+.reel-scroll{overflow-x:auto;padding:0 max(24px,calc((100vw - 1072px)/2)) 16px;scrollbar-color:var(--line) transparent}
+.reel-scroll:focus-visible{outline:2px solid var(--peach);outline-offset:-2px}
+.reel-track{list-style:none;margin:0;padding:0;display:flex;gap:16px;width:max-content;position:relative}
+.reel-track::before{content:"";position:absolute;left:0;right:0;top:299px;height:2px;background:var(--line)}
+.reel-item{width:250px;flex:none;display:flex;flex-direction:column}
+.reel-top{height:260px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12px;box-sizing:border-box}
+.reel-bottom{height:260px;padding-top:12px;box-sizing:border-box}
+.reel-mid{height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
+.reel-dot{width:20px;height:20px;border-radius:50%;background:var(--k);border:5px solid var(--plum);position:relative}
+.reel-date{font-size:13px;color:var(--soft)}
+.reel-year{position:absolute;left:0;top:50%;transform:translateY(-50%);background:var(--text);color:var(--plum);font-family:var(--serif);font-size:22px;line-height:1;padding:8px 14px;border-radius:999px}
+.reel-card{background:var(--panel);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.reel-card h3{margin:0;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2}
+.reel-card .sub{margin-top:-6px;font-size:12px}
+.reel-card .review{font-size:13px}
+.reel-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
+.reel-foot p{margin:0;font-size:14px;color:var(--soft)}
+
+/* discography page */
+.disco{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:10px}
+.disco::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:var(--line)}
+.disco-year{display:grid;grid-template-columns:90px 1fr;padding-top:10px}
+.disco-year span{justify-self:center;position:relative;background:var(--text);color:var(--plum);font-family:var(--serif);font-size:20px;line-height:1;padding:8px 12px;border-radius:999px}
+.disco-row{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:start}
+.disco-dot{justify-self:center;margin-top:30px;position:relative;width:16px;height:16px;border-radius:50%;background:var(--k);border:4px solid var(--plum)}
+.disco-card{background:var(--panel);border-radius:18px;padding:10px 20px}
+.disco-main{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:56px}
+.disco-date{font-size:14px;color:var(--soft)}
+.disco-title h2{margin:0;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.2}
+.disco-summary{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.more{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.more svg{transition:transform .2s ease}.more[aria-expanded=true] svg{transform:rotate(180deg)}
+.disco-credits{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0 12px;border-top:1px solid var(--line);margin-top:6px}
+.disco-credits[hidden]{display:none}
+.disco-credits .label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--soft);padding-top:6px}
+.disco-credits .role{font-size:13px;padding:5px 12px}
+.disco-credits .others{margin:12px 0 0;font-size:14px;color:var(--soft)}
+@media (max-width:700px){
+  .disco::before{left:15px}
+  .disco-year,.disco-row{grid-template-columns:32px minmax(0,1fr)}
+  .disco-main,.disco-credits{grid-template-columns:1fr;gap:8px}
+  .disco-main{padding:6px 0}
+  .disco-card{padding:10px 16px}
+}

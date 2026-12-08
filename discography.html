@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discography | Mansa Jimmy Fan Blog</title>
+<meta name="description" content="Mansa Jimmy's discography: her originals, collaborations and film songs.">
+<meta property="og:title" content="Discography | Mansa Jimmy Fan Blog">
+<meta property="og:description" content="Mansa Jimmy's discography: her originals, collaborations and film songs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Main Content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Mansa Jimmy Fan Blog</a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">HOME</a>
+      <a href="blog.html">BLOG</a>
+      <a href="discography.html" aria-current="page">DISCOGRAPHY</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="section" style="padding-top:24px">
+    <div class="section-head"><h1 class="page-title">Discography</h1></div>
+    <div class="chips" role="group" aria-label="Filter songs">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip cat-rose" data-filter="o" aria-pressed="false">MJ Originals</button>
+      <button type="button" class="chip cat-lilac" data-filter="c" aria-pressed="false">Collaborations</button>
+      <button type="button" class="chip cat-mint" data-filter="f" aria-pressed="false">Film</button>
+    </div>
+    <ol class="disco" id="disco-list"></ol>
+  </section>
+
+  <section class="section duo">
+    <div class="subscribe" style="grid-column:1/-1">
+      <h2>In case you want to get a mail when I write about MJ</h2>
+      <form id="subscribe-form" novalidate></form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">© 2026 MANSA JIMMY FAN BLOG. ALL RIGHTS RESERVED.</div></footer>
+<script type="module" src="discography.js"></script>
+</body>
+</html>
