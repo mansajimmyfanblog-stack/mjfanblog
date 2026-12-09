@@ -24,7 +24,7 @@ function render() {
               (s.sub ? '<p class="sub">' + esc(s.sub) + "</p>" : "") +
               '<p class="disco-summary">' + esc(k.label) + " · " + esc(s.roles.join(", ")) + "</p>" +
             "</div>" +
-            '<div class="acts">' + reviewLink(s, "Review →") + listenLinks(s) +
+            '<div class="acts">' + listenLinks(s) + reviewLink(s, "Review →") +
               '<button type="button" class="more" aria-expanded="false" aria-controls="' + id + '" aria-label="Show credits for ' + esc(s.title) + '">' +
                 '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>' +
               "</button>" +
