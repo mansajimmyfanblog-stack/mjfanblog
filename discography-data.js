@@ -42,7 +42,7 @@ export var SONGS = [
   { year: "2022", date: "30 Nov 2022", title: "Taa'biir", kind: "o",
     roles: ["Lyrics", "Music", "Vocals", "Production"],
     links: [["Listen", "https://www.youtube.com/watch?v=UUxaMbsWdJc"]],
-    review: "", others: "Composer, producer: Elroy" },
+        review: "taabiir", others: "Composer, producer: Elroy" },
   { year: "2022", date: "14 Jul 2022", title: "The Hymn Of Dharma · 777 Charlie (Hindi)", kind: "f",
     roles: ["Lyrics"],
     links: [["Listen", "https://www.youtube.com/watch?v=WFmM4L44q28"]],
