@@ -1,6 +1,39 @@
 import { createBlogFeedStore } from "./blog-feed-store.js";
 import { esc, catClass, catMap, featuredItem, shelfItem } from "./ui.js";
 import { mountSubscribe } from "./subscribe.js";
+import { SONGS } from "./discography-data.js";
+
+// release date of each song, keyed by its blog post's slug (from the discography)
+var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function releaseTime(d) {
+  var m = String(d || "").trim().match(/^(?:(\d{1,2})\s+)?([A-Za-z]{3})[a-z]*\s+(\d{4})$/);
+  if (!m || !(m[2].toLowerCase() in MONTHS)) return NaN;
+  return Date.UTC(+m[3], MONTHS[m[2].toLowerCase()], m[1] ? +m[1] : 1);
+}
+var RELEASED = {};
+SONGS.forEach(function (s) { if (s.review) RELEASED[s.review] = releaseTime(s.date); });
+
+// latest release first; a post with no song in the discography goes by the date it was posted,
+// and any post with no date at all keeps its place at the end
+// posts that always sit at the end of the MJ Originals shelf, in this order
+var LAST = ["mj-part-ii"];
+
+function byRelease(items) {
+  return items.map(function (p, i) {
+    var t = RELEASED[p.slug];
+    if (t === undefined || isNaN(t)) t = Date.parse(p.dateISO || "");
+    var last = LAST.indexOf(p.slug);
+    if (last !== -1) t = -1e15 - last; // older than any real date
+    return { p: p, i: i, t: t };
+  })
+    .sort(function (a, b) {
+      var ak = !isNaN(a.t), bk = !isNaN(b.t);
+      if (ak && bk && a.t !== b.t) return b.t - a.t;
+      if (ak !== bk) return ak ? -1 : 1;
+      return a.i - b.i;
+    })
+    .map(function (x) { return x.p; });
+}
 
 var params = new URLSearchParams(location.search);
 var chips = document.getElementById("chips");
@@ -14,7 +47,8 @@ var appliedWanted = false;
 
 // shelf order; each post sits on the first shelf it belongs to
 var ORDER = ["mj original", "mj poetry", "mj others"];
-var feed = createBlogFeedStore();
+// load posts 100 at a time (the most Wix returns per page) so the shelves hold every post
+var feed = createBlogFeedStore({ pageSize: 100 });
 
 function labelsOf(p, map) {
   return (p.categoryIds || []).map(function (id) { return String(map[id] || "").trim().toLowerCase(); });
@@ -43,6 +77,8 @@ function render(s) {
   featured.hidden = !lead;
 
   if (unfiltered) {
+    // the shelves show the whole blog: keep fetching until every post is in
+    if (s.hasMore && !s.loadingMore && !s.error) feed.loadMore().catch(function () {});
     var byName = {};
     cats.forEach(function (c) { byName[String(c.label).trim().toLowerCase()] = c; });
     var buckets = {};
@@ -57,6 +93,7 @@ function render(s) {
       var c = byName[k];
       var items = buckets[k] || [];
       if (!c || !items.length) return;
+      if (k === "mj original") items = byRelease(items);
       html += '<section class="shelf-group ' + catClass(c.label) + '"><h2 class="shelf-head">' + esc(c.label) + "</h2>" +
         '<ul class="shelf">' + items.map(function (p) { return shelfItem(p, map); }).join("") + "</ul></section>";
     });
@@ -70,7 +107,7 @@ function render(s) {
     list.hidden = !posts.length;
   }
   status.textContent = s.error ? s.error : "";
-  more.hidden = !s.hasMore;
+  more.hidden = !s.hasMore || unfiltered;
   more.disabled = s.loadingMore;
 }
 
